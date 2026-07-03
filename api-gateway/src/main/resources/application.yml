@@ -1,0 +1,21 @@
+server:
+  port: 4433
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: cities-service
+          uri: lb://CITIES-MS
+          predicates:
+            - Path=/cities/**
+          # Opcional: Si tu microservicio CITIES-MS NO espera la palabra "/cities" al inicio,
+          # puedes usar un filtro para removerla, pero si tu controlador ya tiene @RequestMapping("/cities"),
+          # el predicado de arriba es suficiente.
+
+        - id: hotels-service
+          uri: lb://HOTELS-MS
+          predicates:
+            - Path=/hotels/**
